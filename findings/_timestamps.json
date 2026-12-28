@@ -24,6 +24,10 @@
       "at": "2026-12-28T09:11:14Z",
       "sha": "0fe7418"
     },
+    "mabar-plain-sinking-2026": {
+      "at": "2026-12-28T10:09:32Z",
+      "sha": "2319f3b"
+    },
     "mongolia-coal-pit-heat-2024-2026": {
       "at": "2026-12-26T21:59:59Z",
       "sha": "9eeb5e9"
@@ -57,6 +61,7 @@
     "17": "/mongolia-coal-pit-heat-2024-2026",
     "18": "/atlantic-oil-slick-source-2015-2026",
     "19": "/northern-mali-ring-2026",
-    "21": "/libya-smooth-domes-2026"
+    "21": "/libya-smooth-domes-2026",
+    "22": "/mabar-plain-sinking-2026"
   }
 }
