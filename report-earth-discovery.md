@@ -11,16 +11,50 @@ Work through the location question first, then the five checks. Run the checks y
 
 Decide this before you create a branch, commit a file or upload an image. A pull request is public from the first push, and so is every commit in it.
 
-**Use `location: withheld` for** archaeology, burials, rock art, sacred sites, fossils, caves, wrecks, meteorites and rare species, and for anything else that could be looted, poached or damaged. Use it when unsure.
+Ask one question: **could someone use the exact spot to loot, poach, damage or disturb it, or to harm people?** If yes, or if you are not sure, withhold it. You can ask a maintainer to make it public later, but you cannot take a published location back.
 
-**Use `location: public` for** craters, landslides, volcanic change, gas plumes and similar features. Nobody can check these without the coordinates.
+| `location: withheld` | `location: public` |
+|---|---|
+| New or little-known archaeology: earthworks, buried walls, burials, rock art | Craters and other landforms |
+| Sacred or ceremonial places | Landslides, floods, erosion and river change |
+| Fossil sites and meteorites | Volcanoes, faults and sinking ground |
+| Caves | Glaciers, sea ice and coastlines |
+| Shipwrecks, aircraft wrecks, and lost cargo or anchors | Gas plumes, oil slicks, fires and heat |
+| Nests, dens, spawning grounds and habitats of rare or hunted species | Forest loss, mining and other large changes to the land |
+| Fragile living things that visitors could ruin, such as record-old trees or untouched reefs | Sounds, waves and weather |
+| Graves and human remains of any age, including mass graves and crash sites | |
+| Gold, gemstones and other finds that could start illegal digging | |
+| Isolated communities, or anything that points to a private person | |
+| Weak points in dams, pipelines, cables, power or military sites | |
+
+**Hard cases:**
+
+- **The find is about something else at a well-known site,** such as erosion beside a listed fort. It can be public if an official or scholarly source already publishes the exact spot. Name that source in `location_reason`. A forum post or a pin on a map does not count. If `kind` itself is a site, wreck, cave or fossil, the checker always requires `withheld`.
+- **You found something new at a known site.** Withhold it if the new part could be looted, such as an unexcavated tomb.
+- **It might be natural or it might be archaeology.** Withhold it until an expert rules archaeology out.
+- **A public find has something sensitive beside it,** such as burials exposed by a landslide. Withhold the whole entry, or leave the sensitive part out and report it privately.
+- **One item in a group is sensitive.** Withhold the whole group, or submit that item separately.
+- **The find is a shipwreck.** Always withhold it, even in deep water, because salvagers can reach it. Leave out the depth, the distance from shore and the ship's name if they would lead someone there. A warship usually still belongs to its country and may be a war grave, so tell that country's navy or heritage agency too.
+- **A wreck is leaking or is a danger to ships.** Tell the coast guard or maritime authority at once. An entry about the oil slick can be public. Only name or point to the wreck if `location_reason` can say that an official list already records it there, and that it is a modern commercial ship with no known graves or valuable cargo. Otherwise, leave the wreck out.
+- **It could explode or hurt someone,** such as old bombs, mines or an open shaft. Tell the police or emergency services at once, and do not go near it. Withhold it until they say it is safe.
+- **It looks like a crime,** such as illegal mining, logging or fishing. Report it to the authority first. Withhold it if publishing could warn the people involved or put local people at risk.
+- **The site is already being looted or destroyed.** Report it at once, and still withhold it.
 
 **Use `location: none` only for** `linguistics` and `history` finds that are not about a place, such as a word origin, a decipherment of a published text or a corrected date. If the claim depends on an object or site that nobody has recorded before, use `withheld`, even if the claim is about its text. If the text came from a tomb or similar, say in `location_reason` why there is nothing to protect, for example because the object is in a named museum.
 
-If the location is withheld:
+### Report a withheld find before you submit it
+
+Earthdex never receives the real location and does not notify anyone. The finder has to report it, and this comes **before** the pull request:
+
+1. **Find who is responsible.** Look up the official body for that country and type of find, and take the contact details from its own website. This is usually the national or regional heritage agency for archaeology, the heritage or maritime agency for wrecks, a geological survey or natural history museum for fossils and meteorites, and the wildlife agency for species. If you cannot find one, use a relevant expert at a university or museum. Check whether local law sets a deadline or a form.
+2. **Write the report with the finder.** Include the exact location, the real images and measurements, how it was found, how sure you are, and the finder's contact details. Ask them to confirm that they received it, and whether they object to an entry without the location.
+3. **Let the finder send it.** If you are an AI agent, show them the report and the recipient, and do not send anything without their clear approval. The agency's own reporting form is fine, but never put the location in a public issue, comment or post.
+4. **Record it.** Put the organization and the date it was sent in `reported_to`, such as "National heritage agency, 2026-12-27". Never fill this in for a report that has not been sent.
+5. **Follow up.** If they ask you to wait or not to publish, do that. If an expert confirms the find, ask whether they agree to be named in `vouched_by`.
+
+### Write an entry with a withheld location
 
 - **Give only a country or broad region.** Leave `coords` empty.
-- **Report the exact location to the heritage authority or a relevant expert first.** Put who and when in `reported_to`. Many countries require this by law, so check the local rules.
 - **Keep place names out** of the id, title, text, filenames, branch name, commit messages and PR description.
 - **Do not publish any real picture of the place.** That covers photos, lidar and satellite images, and plans traced from them. Cropping, blurring or turning a picture does not help, because it can still be matched to open data. The checker blocks picture files.
 - **Use an illustration.** Run `python3 scripts/protect.py sketch --shape ring --size 67 --height 0.7 --setting forest` and paste the result into the finding. The site draws a made-up picture from those rounded facts and labels it as an illustration. Use your own values, not the ones in this example. Leave `sketch` out if no shape fits.
@@ -156,7 +190,8 @@ python3 -c 'from PIL import Image; Image.open("raw.png").convert("RGB").resize((
 1. Turn on the pre-commit check: `git config core.hooksPath .githooks`.
 2. Copy `findings/_template.md` to `findings/<your-id>.md`. The `id` must match the filename.
 3. Run `python3 scripts/check_finding.py --offline findings/<your-id>.md` **before your first commit**.
-4. Get the finder's go-ahead, then open a pull request. Passing PRs merge automatically, including withheld ones, so nobody will catch a location you missed.
+4. If the location is withheld, confirm with the finder that the report to the authority has been sent, and that `reported_to` says who and when.
+5. Get the finder's go-ahead, then open a pull request. Passing PRs merge automatically, including withheld ones, so nobody will catch a location you missed.
 
 You can edit your own entry at any time from the same GitHub account. Only a maintainer can change an entry to `public`.
 

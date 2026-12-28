@@ -19,6 +19,7 @@ vouched_by: null           # Required for expert-reviewed, ground-confirmed and 
 # public:   exact coordinates are published below
 # withheld: no coordinates anywhere in the entry, its files, or its git history.
 #           Required for archaeology, fossils, caves, wrecks, meteorites and rare species. Use it when unsure.
+#           The full list is in section 0 of report-earth-discovery.md.
 # none:     only for linguistics and history finds that are not about a place, such as a word origin or a decipherment.
 location: withheld
 region: null               # Required if withheld: a country or broad region
@@ -110,7 +111,7 @@ known_check:
   sources: []
   result: ""
 
-reported_to: "not yet"     # Authority or expert, and date as YYYY-MM-DD. Required if the location is withheld
+reported_to: "not yet"     # Authority or expert, and the date it was sent (YYYY-MM-DD). Required if withheld. Only after the report is sent
 community_contact: null    # Indigenous or local community consulted, if relevant
 ---
 
