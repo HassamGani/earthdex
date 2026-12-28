@@ -58,6 +58,7 @@ def load_list(name: str) -> dict[str, Any]:
 
 CATEGORIES: dict[str, str] = load_list("categories.json")
 TOPICS: dict[str, dict[str, str]] = load_list("topics.json")
+COUNTRIES: dict[str, str] = load_list("countries.json")
 UNESCO_TERMS: dict[str, list[Any]] = load_list("unesco_terms.json")["terms"]
 UNESCO_NAMES: set[str] = {row[0] for row in UNESCO_TERMS.values()}
 UNESCO_HINTS: dict[str, str] = {
@@ -259,6 +260,13 @@ def check_location(meta: dict[str, Any]) -> list[str]:
         return ["`coords` must be a mapping"]
     coords = coords or {}
     region = str(meta.get("region") or "").strip()
+
+    country = meta.get("country")
+    if country is not None:
+        if location != "withheld":
+            errs.append("`country` is only for `location: withheld`. Public finds show the exact place on the map")
+        elif not isinstance(country, str) or country not in COUNTRIES:
+            errs.append("`country` must be a name from `scripts/countries.json`. Leave it out if the country is not listed there")
 
     if location == "withheld":
         if any(v is not None for v in coords.values()):

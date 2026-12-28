@@ -20,6 +20,7 @@ vouched_by: null
 
 location: withheld
 region: "Brazilian Amazon"
+country: Brazil
 
 discoverer: "Tim Lehmann (@TiLe08)"
 discovered_date: "2026-12-27"

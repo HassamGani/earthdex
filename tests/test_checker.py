@@ -101,6 +101,8 @@ class CheckerTests(unittest.TestCase):
             (dict(sketch=dict(shape="ring", size_m=67, height_m=0.5, setting="forest")), "must be rounded"),
             (dict(sketch=dict(shape="ring", size_m=70, height_m=0.5, setting="forest", note="x")), "exactly"),
             (dict(evidence_commitment=["abc"]), "evidence_commitment"),
+            (dict(country="Atlantis"), "`country` must be"),
+            (dict(country=["Brazil"]), "`country` must be"),
             (dict(viewer="data-plot", viewer_data=dict(plot=dict(series=[dict(label="a", points=[[i, i / 7] for i in range(30)])]))), "too detailed"),
             (dict(viewer="data-plot", viewer_data=dict(plot=dict(series=[dict(label="a", points=[[0, 0.03], [7.3, 1.27], [20, 2.11]])]))), "too precise"),
             (dict(location_commitment="abc"), "location_commitment"),
@@ -109,10 +111,12 @@ class CheckerTests(unittest.TestCase):
             self.assertFails(text)
 
     def test_a_safe_withheld_find_passes(self):
-        self.withheld(viewer="sketch", evidence_commitment=["a" * 64], sketch=dict(shape="ring", size_m=70, height_m=0.5, setting="forest"))
+        self.withheld(viewer="sketch", country="Brazil", evidence_commitment=["a" * 64], sketch=dict(shape="ring", size_m=70, height_m=0.5, setting="forest"))
         self.assertPasses()
         self.write("open", sketch=dict(shape="ring", size_m=70, height_m=0.5, setting="forest"))
         self.assertFails("only for `location: withheld`")
+        self.write("open", country="Brazil")
+        self.assertFails("`country` is only for")
 
     def test_leaks_in_every_file_and_never_echoed(self):
         leak = f"{LAT}, {LON}"

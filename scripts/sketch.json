@@ -6,7 +6,8 @@
     "cluster": "A group of small mounds",
     "line": "A road, wall or long bank",
     "pits": "A group of pits or hollows",
-    "hull": "A wreck on the seabed or shore"
+    "hull": "An old wooden wreck",
+    "ship": "A modern steel wreck"
   },
   "settings": {
     "forest": "Under trees",

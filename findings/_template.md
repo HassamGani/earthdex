@@ -23,6 +23,7 @@ vouched_by: null           # Required for expert-reviewed, ground-confirmed and 
 # none:     only for linguistics and history finds that are not about a place, such as a word origin or a decipherment.
 location: withheld
 region: null               # Required if withheld: a country or broad region
+# country: null            # Optional if withheld: shades the country on the globe. Names are in scripts/countries.json
 # location_reason: ""      # Needed if a public or none entry mentions something sensitive: why nothing needs protecting
 # location_commitment: ""  # Optional if withheld: hash from scripts/commit_location.py, to prove later that you knew the place
 

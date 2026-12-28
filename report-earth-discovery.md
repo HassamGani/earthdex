@@ -54,11 +54,22 @@ Earthdex never receives the real location and does not notify anyone. The finder
 
 ### Write an entry with a withheld location
 
-- **Give only a country or broad region.** Leave `coords` empty.
+Withholding the location does not make a weak entry. Readers can still judge the work, so give them:
+
+- **What it is:** a plain description with rounded size and height, a sketch and a coarse chart.
+- **How it was found:** the data, the method, how much ground was searched and how many candidates were looked at.
+- **Why to believe it:** how you tested the method, for example with hidden fake sites or known ones, how often it was wrong, and what else this could be.
+- **Whether it is new:** which registers were checked and what they do not cover.
+- **Who knows:** the authority it was reported to, and any expert who vouches for it.
+- **Proof for later:** the fingerprint of the real files.
+
+Then protect the place:
+
+- **Give only a country or broad region.** Leave `coords` empty. Set `country` to shade the whole country on the globe, using a name from `scripts/countries.json`. Leave `country` out for finds at sea, or if the country and the type of site together give it away.
 - **Keep place names out** of the id, title, text, filenames, branch name, commit messages and PR description.
 - **Do not publish any real picture of the place.** That covers photos, lidar and satellite images, and plans traced from them. Cropping, blurring or turning a picture does not help, because it can still be matched to open data. The checker blocks picture files.
 - **Use an illustration.** Run `python3 scripts/protect.py sketch --shape ring --size 67 --height 0.7 --setting forest` and paste the result into the finding. The site draws a made-up picture from those rounded facts and labels it as an illustration. Use your own values, not the ones in this example. Leave `sketch` out if no shape fits.
-  - Shapes: `ring` (a round bank or ditch), `square` (a four-sided bank, ditch or wall line), `mound` (one raised mound or platform), `cluster` (a group of small mounds), `line` (a road, wall or long bank), `pits` (a group of pits or hollows), `hull` (a wreck on the seabed or shore).
+  - Shapes: `ring` (a round bank or ditch), `square` (a four-sided bank, ditch or wall line), `mound` (one raised mound or platform), `cluster` (a group of small mounds), `line` (a road, wall or long bank), `pits` (a group of pits or hollows), `hull` (an old wooden wreck), `ship` (a modern steel wreck).
   - Settings: `forest`, `grassland`, `desert`, `farmland`, `mountain`, `coast`, `seabed`.
 - **Make charts coarse.** Run `python3 scripts/protect.py chart` on your CSV or finding. Precise profiles can be matched to open data too, so the checker blocks them, along with data tables.
 - **Keep the real files as proof.** Run `python3 scripts/protect.py seal` on them. Publish the fingerprint in `evidence_commitment`, keep the secret and the files private, and give the files to the authority you report to.
