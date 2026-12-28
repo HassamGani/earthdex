@@ -2,17 +2,16 @@
 
 # earthdex
 
-An open, PR-first ledger for findings about the Earth and the people who have lived on it, such as impact craters, landslides, gas plumes, archaeological sites, deciphered scripts and corrected historical records. It uses the same format as [skydex](https://github.com/macrogrants/skydex), adapted for the Earth.
+An open, PR-first ledger for findings about the Earth, such as impact craters, landslides, gas plumes, fossils and archaeological sites. It uses the same format as [skydex](https://github.com/macrogrants/skydex), adapted for the Earth. Ancient scripts, texts, languages and history belong on its sister project, [Pastdex](https://github.com/WoshuaJolk/pastdex).
 
 Each finding is one Markdown file at `findings/<id>.md`, with optional images, code and follow-ups beside it.
 
 ## Locations
 
-Every finding sets `location:` to one of three values.
+Every finding sets `location:` to one of two values.
 
 - **`public`**: exact coordinates are part of the entry, so others can check the claim.
 - **`withheld`**: the entry gives only a country or broad region. The finder keeps the exact location and gives it to the heritage authority or a relevant expert. Earthdex never receives or stores it.
-- **`none`**: the find is not about a place, such as a word origin or a decipherment. Only `linguistics` and `history` entries can use it. A newly found object or site is `withheld`, even if the claim is about its text.
 
 `withheld` is required for archaeology, fossils, caves, wrecks, meteorites and rare species. Use it whenever you are unsure.
 
@@ -26,7 +25,7 @@ Withheld findings cannot carry pictures, data tables or precise charts, because 
 
 | Field | Says | Values |
 |---|---|---|
-| `topic:` | What the claim is about | One of the eight in [scripts/topics.json](scripts/topics.json) |
+| `topic:` | What the claim is about | One of the six in [scripts/topics.json](scripts/topics.json) |
 | `unesco:` | Official subject terms | 1 to 5 names from the [UNESCO Thesaurus](https://vocabularies.unesco.org/thesaurus), listed in [scripts/unesco_terms.json](scripts/unesco_terms.json) |
 | `categories:` | How it was found | 1 to 3 methods from [scripts/categories.json](scripts/categories.json), main one first |
 | `kind:` | Exactly what it is | Your own words |
@@ -40,14 +39,13 @@ The topics are:
 | `atmosphere` | Weather, dust, natural gases, and climate. |
 | `biology` | Species, ecosystems, and fossils. |
 | `environment` | Change caused by people, such as pollution, leaks, mining, and deforestation. |
-| `archaeology` | Settlements, tombs, earthworks, and rock art. |
-| `linguistics` | Scripts, decipherments, inscriptions, and the history of words and languages. |
-| `history` | Wrecks, lost places, past events, and corrected records. |
+| `archaeology` | Settlements, tombs, earthworks, rock art, and wrecks. |
 
 Choose the topic by what the claim is about, not the evidence used:
 
 - Change caused by people is `environment`.
-- A site is `archaeology`. What a text says or means is `linguistics`. Other finds about the human past are `history`.
+- A site, building, burial, rock art or wreck is `archaeology`.
+- What a text says, how a script or language works, an object already in a collection, and corrected historical records belong on [Pastdex](https://pastdex.org).
 
 The thesaurus has no term for some things, such as impact craters and shipwrecks. Use the closest one and put the exact type in `kind:`.
 

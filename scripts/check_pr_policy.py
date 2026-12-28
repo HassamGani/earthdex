@@ -357,7 +357,7 @@ def main() -> int:
     places = [finding_location(p.read_text(encoding="utf-8", errors="replace")) if p.is_file() else "" for p in pages]
     if any(place != "public" for place in places):
         _, messages = git_out(["log", "--format=%B", f"{args.base_ref}..HEAD"], args.cwd)
-        kinds = {kind for _, kind in guard.scan_text(messages, prose=True, place=any(p != "none" for p in places if p != "public"))}
+        kinds = {kind for _, kind in guard.scan_text(messages, prose=True, place=True)}
         errors.extend(f"A commit message looks like it contains {kind}. Open a new pull request without it." for kind in sorted(kinds))
 
     for parent_slug, f_slug in sorted(touched_existing_followups):

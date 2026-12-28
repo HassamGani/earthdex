@@ -1,11 +1,13 @@
 ---
 name: report-earth-discovery
-description: Checklist for getting a finding about the Earth ready to share or add to Earthdex. Covers any kind of feature or signal, including craters, landslides, volcanic change, gas plumes, buried structures, archaeological sites, fossils and wrecks, and finds about language and history, such as decipherments, word origins, lost texts and corrected records. Use this whenever someone wants to add, submit, announce or write up a discovery or candidate, or asks "is this real?" or "is this new?" about something found in lidar, satellite, radar, sonar, map, field, text or archive data.
+description: Checklist for getting a finding about the Earth ready to share or add to Earthdex. Covers any kind of feature or signal, including craters, landslides, volcanic change, gas plumes, buried structures, archaeological sites, fossils and wrecks. Use this whenever someone wants to add, submit, announce or write up a discovery or candidate, or asks "is this real?" or "is this new?" about something found in lidar, satellite, radar, sonar, map, field or archive data.
 ---
 
 # Reporting a finding to Earthdex
 
 Work through the location question first, then the five checks. Run the checks you can and record them in the write-up. When a check cannot be done, say so. Match the effort to the claim.
+
+Earthdex is for finds about the Earth, including archaeological sites and wrecks. What a text says, how a script or language works, an object already in a collection, and corrected historical records belong on [Pastdex](https://pastdex.org/submit.txt).
 
 ## 0. Can the location be published?
 
@@ -40,7 +42,7 @@ Ask one question: **could someone use the exact spot to loot, poach, damage or d
 - **It looks like a crime,** such as illegal mining, logging or fishing. Report it to the authority first. Withhold it if publishing could warn the people involved or put local people at risk.
 - **The site is already being looted or destroyed.** Report it at once, and still withhold it.
 
-**Use `location: none` only for** `linguistics` and `history` finds that are not about a place, such as a word origin, a decipherment of a published text or a corrected date. If the claim depends on an object or site that nobody has recorded before, use `withheld`, even if the claim is about its text. If the text came from a tomb or similar, say in `location_reason` why there is nothing to protect, for example because the object is in a named museum.
+**If you find an inscription at a site,** submit the site here and withhold it. What the text says can go on Pastdex, as long as neither entry points to the place.
 
 ### Report a withheld find before you submit it
 
@@ -102,9 +104,6 @@ If a coordinate is pushed by mistake, contact a maintainer. A later commit does 
 | Wrecks | Hydrographic office, national wreck register | Maritime heritage authority |
 | Caves | National caving organisation | Caving organisation or land manager |
 | Rare species | GBIF, IUCN Red List | Conservation agency |
-| Scripts, inscriptions and manuscripts | Published editions and corpora for that script, the holding library's catalogue, Trismegistos for ancient texts | The holding institution, or a specialist in that script |
-| Word origins and language links | Etymological dictionaries, Glottolog, published comparative studies | A specialist in that language family, and the community that speaks it |
-| Historical records | Library and archive catalogues, scholarly editions, recent papers | The archive that holds the source |
 
 If a find shows an immediate danger to people, contact the responsible authority before you write anything up.
 
@@ -123,16 +122,7 @@ If a find shows an immediate danger to people, contact the responsible authority
 - **Multispectral and gas data:** bright or dark surfaces that mimic the signal, thin cloud, and calibration stripes.
 - **Sonar:** survey-line artifacts, fish, gas and side-lobe echoes.
 - **Texts and archives:** copying errors, forgeries, bad provenance, machine transcription mistakes, dates in another calendar, and later sources that all copy one earlier source.
-- **Language comparison:** chance resemblance, loanwords, and words picked because they fit.
 - **Shape alone is weak evidence.** Nature makes circles, lines and rectangles. So do farmers.
-
-**Test language and history finds**
-
-- **Test a decipherment on text you did not use to build it.** Fix the sign values first, then report how much of the new text they explain.
-- **Try the same method on something false:** shuffled text, an unrelated language or a random word list. Report how often that also "works".
-- **Go back to the original** or a good photo of it, not a transcription or translation.
-- **Count sources as independent only if neither copied the other.**
-- **Do not rely on an AI translation alone.** Have someone who reads the language check it, and say who.
 
 **Test it**
 
@@ -172,7 +162,7 @@ If a find shows an immediate danger to people, contact the responsible authority
 
 ## Writing the entry
 
-- `topic` is what the claim is about, from `scripts/topics.json`. Change caused by people is `environment`. A site is `archaeology`, what a text says or means is `linguistics`, and other finds about the human past are `history`.
+- `topic` is what the claim is about, from `scripts/topics.json`. Change caused by people is `environment`. A site, building, burial, rock art or wreck is `archaeology`.
 - `unesco` lists 1 to 5 terms from the UNESCO Thesaurus, spelled as in `scripts/unesco_terms.json`. Choose the most specific ones that fit. Broader terms are added for you.
 - `categories` is how you found it: 1 to 3 methods from `scripts/categories.json`, main one first.
 - `short_description` is a plain-English line of up to 120 characters.

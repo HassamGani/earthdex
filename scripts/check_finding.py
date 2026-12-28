@@ -7,8 +7,7 @@ Hard-fail checks (exit 1):
   2. Parse and structure: valid YAML frontmatter with `id`, `claim`, `kind`, `topic`, `unesco`,
      `categories` and `location`.
   3. Location safety: `location: public` needs coordinates. `location: withheld` must have none anywhere,
-     and is required for kinds of find that get looted, poached or damaged. `location: none` is only for
-     language and history finds that are not about a place, and is scanned in the same way.
+     and is required for kinds of find that get looted, poached or damaged.
 
 Advisory checks (CLEAR / MATCH_FOUND / UNAVAILABLE / SKIPPED, and a remote outage never fails CI):
   4. Duplicates: shared identifiers, or public coordinates within 1 km of an existing entry.
@@ -107,12 +106,10 @@ FOLLOWUP_MD_RE = re.compile(r"^findings/followups/([^/_][^/]*)/([^/_][^/]*)\.md$
 UA = {"User-Agent": "finding-checker/1.0"}
 FINDING_FILE_RE = re.compile(r"^findings/(?:(?:assets|code|followups)/)?([^/_][^/]*?)(?:\.md$|/)")
 COMMITMENT_RE = re.compile(r"^[0-9a-f]{64}$")
-VALID_LOCATIONS = {"public", "withheld", "none"}
-PLACELESS_TOPICS = {"linguistics", "history"}
+VALID_LOCATIONS = {"public", "withheld"}
 LOCATION_ROWS = {
     "public": ("PUBLIC", "exact location is published"),
     "withheld": ("WITHHELD", "only a broad region is published"),
-    "none": ("NOT APPLICABLE", "the find is not about a place"),
 }
 VOUCHED_STATUSES = {"expert-reviewed", "ground-confirmed", "source-confirmed"}
 VALID_STATUSES = {"candidate", "multi-source", *VOUCHED_STATUSES, "withdrawn"}
@@ -227,11 +224,11 @@ def location_value(meta: dict[str, Any] | None) -> str:
 
 
 def is_withheld(meta: dict[str, Any] | None) -> bool:
-    """Anything not clearly marked public is treated as withheld, including `none`."""
+    """Anything not clearly marked public is treated as withheld."""
     return location_value(meta) != "public"
 
 
-def check_not_sensitive(meta: dict[str, Any], location: str) -> list[str]:
+def check_not_sensitive(meta: dict[str, Any]) -> list[str]:
     """Kinds of find that get looted, poached or damaged must be withheld."""
     kind = str(meta.get("kind") or "").replace("_", " ")
     if guard.SENSITIVE_RE.search(kind):
@@ -239,12 +236,12 @@ def check_not_sensitive(meta: dict[str, Any], location: str) -> list[str]:
     described = " ".join(str(meta.get(k) or "") for k in ("name", "short_description", "claim")).replace("_", " ")
     hit = guard.SENSITIVE_RE.search(described)
     reason = str(meta.get("location_reason") or "").strip()
-    if location == "public" and meta.get("topic") == "archaeology" and not reason:
+    if meta.get("topic") == "archaeology" and not reason:
         return ["`topic: archaeology` needs `location: withheld`, or a `location_reason` saying why publishing this exact location is safe"]
     if hit and not reason:
-        why = "publishing this exact location is safe" if location == "public" else "there is no place to protect"
         return [
-            f"the description mentions `{hit.group(0)}`. Use `location: withheld`, or add `location_reason` saying why {why}"
+            f"the description mentions `{hit.group(0)}`. Use `location: withheld`, or add `location_reason` saying why "
+            "publishing this exact location is safe"
         ]
     return []
 
@@ -254,7 +251,10 @@ def check_location(meta: dict[str, Any]) -> list[str]:
     errs: list[str] = []
     location = location_value(meta)
     if location not in VALID_LOCATIONS:
-        return ["`location` must be `public`, `withheld` or `none` (use `withheld` when unsure)"]
+        return [
+            "`location` must be `public` or `withheld` (use `withheld` when unsure). "
+            "Finds that are not about a place belong on Pastdex, https://pastdex.org"
+        ]
     coords = meta.get("coords")
     if coords is not None and not isinstance(coords, dict):
         return ["`coords` must be a mapping"]
@@ -292,16 +292,8 @@ def check_location(meta: dict[str, Any]) -> list[str]:
 
     if meta.get("sketch") is not None:
         errs.append("`sketch` is only for `location: withheld`. Use a real picture")
-    errs += check_not_sensitive(meta, location)
+    errs += check_not_sensitive(meta)
     vdata = meta.get("viewer_data") if isinstance(meta.get("viewer_data"), dict) else {}
-    if location == "none":
-        if meta.get("topic") not in PLACELESS_TOPICS:
-            errs.append(f"`location: none` is only for these topics: {', '.join(sorted(PLACELESS_TOPICS))}")
-        if any(v is not None for v in coords.values()):
-            errs.append("`coords` must be empty when `location: none`")
-        if vdata.get("earth_map") or str(meta.get("viewer") or "") == "earth-map":
-            errs.append("a map cannot be used when `location: none`")
-        return errs
     for key, limit in (("lat_deg", 90), ("lon_deg", 180)):
         value = coords.get(key)
         if value is not None and (not finite_number(value) or abs(float(value)) > limit):
@@ -398,7 +390,7 @@ def check_location_leaks(paths: list[pathlib.Path], parse) -> list[str]:
         page = FINDINGS_DIR / f"{slug}.md"
         meta = parse(page.resolve())[0] if page.is_file() else None
         if is_withheld(meta):
-            to_scan.update(dict.fromkeys([path, *(f.resolve() for f in files_of_finding(slug))], location_value(meta) != "none"))
+            to_scan.update(dict.fromkeys([path, *(f.resolve() for f in files_of_finding(slug))], True))
     errs: list[str] = []
     for path, place in to_scan.items():
         shown_as = path.relative_to(REPO_ROOT.resolve()).as_posix()

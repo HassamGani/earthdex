@@ -5,9 +5,9 @@ batch_count: null          # Optional integer >= 2 for catalog/batch submissions
 short_description: "Plain-English one-liner shown under the title (e.g. '2 km impact crater candidate under desert sand')"
 claim: One-sentence statement of the finding
 claim_type: new discovery  # e.g. new discovery, change detection, rediscovery, confirmation, null-result
-kind: unknown              # What it is, in your own words: impact-crater, landslide, methane-plume, decipherment...
+kind: unknown              # What it is, in your own words: impact-crater, landslide, methane-plume, earthwork...
 topic: geology             # What the claim is about: geology | hydrology | atmosphere | biology | environment |
-                           # archaeology | linguistics | history (see scripts/topics.json)
+                           # archaeology (see scripts/topics.json)
 unesco:                    # 1-5 UNESCO Thesaurus terms, spelled as in scripts/unesco_terms.json
   - Geology
 categories:                # How it was found. 1-3 values, main one first (see scripts/categories.json)
@@ -20,11 +20,11 @@ vouched_by: null           # Required for expert-reviewed, ground-confirmed and 
 # withheld: no coordinates anywhere in the entry, its files, or its git history.
 #           Required for archaeology, fossils, caves, wrecks, meteorites and rare species. Use it when unsure.
 #           The full list is in section 0 of report-earth-discovery.md.
-# none:     only for linguistics and history finds that are not about a place, such as a word origin or a decipherment.
+# Finds that are not about a place, such as a word origin or a decipherment, belong on Pastdex (https://pastdex.org).
 location: withheld
 region: null               # Required if withheld: a country or broad region
 # country: null            # Optional if withheld: shades the country on the globe. Names are in scripts/countries.json
-# location_reason: ""      # Needed if a public or none entry mentions something sensitive: why nothing needs protecting
+# location_reason: ""      # Needed if a public entry mentions something sensitive: why nothing needs protecting
 # location_commitment: ""  # Optional if withheld: hash from scripts/commit_location.py, to prove later that you knew the place
 
 # For co-authors, include each GitHub handle inline so every author gets credit:

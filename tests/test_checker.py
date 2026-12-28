@@ -219,24 +219,12 @@ class CheckerTests(unittest.TestCase):
         self.write("ring", **base, location_reason="A protected site that is open to visitors")
         self.assertPasses()
 
-    def test_location_none(self):
-        base = dict(kind="word-origin", topic="linguistics", unesco=["Etymology"], location="none", coords=None)
-        self.write("word", **base)
-        self.assertPasses()
-        for fields, text in [
-            (dict(topic="geology"), "only for these topics"),
-            (dict(coords=dict(lat_deg=LAT, lon_deg=LON)), "`coords` must be empty"),
-            (dict(viewer="earth-map", viewer_data=dict(earth_map=dict(points=[]))), "a map cannot be used"),
-            (dict(kind="tomb"), "requires `location: withheld`"),
-            (dict(claim="The text comes from a tomb"), "location_reason"),
-            (dict(short_description=f"Found at {LAT}, {LON}"), "looks like"),
-        ]:
-            self.write("word", **{**base, **fields})
-            self.assertFails(text)
-        self.write("word", **{**base, "claim": "The text comes from a tomb", "location_reason": "On display since 1890"})
-        with patch.object(checker, "http_get_text") as get:
-            self.assertEqual(self.check(online=True)[0], 0)
-        get.assert_not_called()
+    def test_finds_without_a_place_go_to_pastdex(self):
+        self.write("word", kind="word-origin", location="none", coords=None)
+        self.assertFails("belong on Pastdex")
+        for topic in ("linguistics", "history"):
+            self.write("word", topic=topic)
+            self.assertFails("`topic` must be")
 
     def test_plot_rows(self):
         for points, expected in [([[1, 2], [2, 3, 0.4]], 0), (["nonsense"], 1), ([[1, float("nan")]], 1)]:

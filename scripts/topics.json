@@ -21,14 +21,6 @@
   },
   "archaeology": {
     "label": "Archaeology",
-    "description": "Settlements, tombs, earthworks, and rock art."
-  },
-  "linguistics": {
-    "label": "Linguistics",
-    "description": "Scripts, decipherments, inscriptions, and the history of words and languages."
-  },
-  "history": {
-    "label": "History",
-    "description": "Wrecks, lost places, past events, and corrected records."
+    "description": "Settlements, tombs, earthworks, rock art, and wrecks."
   }
 }
