@@ -20,6 +20,10 @@
       "at": "2026-12-28T12:28:09Z",
       "sha": "6dfc757"
     },
+    "forest-ring-bank-2026": {
+      "at": "2026-12-28T17:02:12Z",
+      "sha": "7d2187e"
+    },
     "helene-ashe-county-landslides-2024": {
       "at": "2026-12-24T20:56:55Z",
       "sha": "ef88846"
@@ -69,6 +73,7 @@
     "17": "/mongolia-coal-pit-heat-2024-2026",
     "18": "/atlantic-oil-slick-source-2015-2026",
     "19": "/northern-mali-ring-2026",
+    "20": "/forest-ring-bank-2026",
     "21": "/libya-smooth-domes-2026",
     "22": "/mabar-plain-sinking-2026",
     "23": "/cyclone-island-yemen-2026",
