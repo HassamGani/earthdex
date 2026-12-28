@@ -10,9 +10,9 @@ claim: >-
 claim_type: change detection
 kind: sea-ice-breakup
 topic: hydrology
-unesco:
-  - Sea ice
-  - Antarctic regions
+subjects:
+  - Sea ice (Cryosphere)
+  - Penguins
 categories:
   - satellite-imagery
   - radar

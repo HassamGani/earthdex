@@ -10,10 +10,9 @@ claim: >-
 claim_type: change detection
 kind: glacial-lake-outburst-flood
 topic: hydrology
-unesco:
-  - Floods
-  - Glaciers
-  - Lakes
+subjects:
+  - Ice-dammed lakes (Land surface)
+  - Floods (Natural hazards)
 categories:
   - satellite-imagery
   - lidar

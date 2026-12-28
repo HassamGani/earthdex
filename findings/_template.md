@@ -8,8 +8,8 @@ claim_type: new discovery  # e.g. new discovery, change detection, rediscovery, 
 kind: unknown              # What it is, in your own words: impact-crater, landslide, methane-plume, earthwork...
 topic: geology             # What the claim is about: geology | hydrology | atmosphere | biology | environment |
                            # archaeology (see scripts/topics.json)
-unesco:                    # 1-5 UNESCO Thesaurus terms, spelled as in scripts/unesco_terms.json
-  - Geology
+subjects:                  # 1-5 NASA GCMD Science Keywords, spelled as in scripts/subject_terms.json
+  - Landslides (Natural hazards)
 categories:                # How it was found. 1-3 values, main one first (see scripts/categories.json)
   - lidar
 status: candidate          # candidate | multi-source | expert-reviewed | ground-confirmed | source-confirmed

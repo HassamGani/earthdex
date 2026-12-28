@@ -31,7 +31,7 @@ class CheckerTests(unittest.TestCase):
     def write(self, slug, body="", **fields):
         path = self.findings / f"{slug}.md"
         meta = dict(id=slug, kind="impact-crater", discoverer="@demo", claim="Test", short_description="Test",
-                    categories=["lidar"], topic="geology", unesco=["Geology"], location="public", coords=dict(lat_deg=LAT, lon_deg=LON))
+                    categories=["lidar"], topic="geology", subjects=["Landslides (Natural hazards)"], location="public", coords=dict(lat_deg=LAT, lon_deg=LON))
         meta.update(fields)
         path.write_text("---\n" + yaml.safe_dump(meta) + "---\n" + body)
         return path
@@ -195,25 +195,29 @@ class CheckerTests(unittest.TestCase):
                    observed_dates=["2025-06-01"])
         self.assertPasses()
 
-    def test_topic_and_unesco_terms(self):
+    def test_topic_and_subjects(self):
         for fields, text in [
             (dict(topic=None), "`topic` must be"), (dict(topic="satellite"), "`topic` must be"),
             (dict(topic=["geology"]), "`topic` must be"),
-            (dict(unesco=None), "`unesco` must list"), (dict(unesco=[]), "`unesco` must list"),
-            (dict(unesco=["Geology"] * 6), "`unesco` must list"), (dict(unesco=["Geology", "Geology"]), "twice"),
-            (dict(unesco=["landslides"]), "Use `Landslides`"), (dict(unesco=["Paleography"]), "Use `Palaeography`"),
-            (dict(unesco=["Impact craters"]), "closest one"),
+            (dict(subjects=None), "`subjects` must list"), (dict(subjects=[]), "`subjects` must list"),
+            (dict(subjects=["Oil spills"] * 6), "`subjects` must list"), (dict(subjects=["Oil spills", "Oil spills"]), "twice"),
+            (dict(subjects=["OIL SPILLS"]), "Use `Oil spills`"),
+            (dict(subjects=["landslides"]), "or `Landslides (Natural hazards)`"),
+            (dict(subjects=["Human dimensions > Environmental impacts > Oil spills"]), "Use `Oil spills`"),
+            (dict(subjects=["Unicorns"]), "closest one"),
         ]:
             self.write("crater", **fields)
             self.assertFails(text)
 
-    def test_thesaurus_is_complete(self):
-        self.assertGreater(len(checker.UNESCO_TERMS), 4000)
-        for row in checker.UNESCO_TERMS.values():
-            self.assertTrue(all(str(b) in checker.UNESCO_TERMS for b in row[1]), row)
+    def test_subject_list_is_complete(self):
+        terms = checker.SUBJECT_TERMS
+        self.assertGreater(len(terms), 3000)
+        self.assertEqual(len({row[0].casefold() for row in terms.values()}), len(terms))
+        for row in terms.values():
+            self.assertTrue(all(b in terms for b in row[1]), row)
 
     def test_archaeology_is_withheld_unless_there_is_a_reason(self):
-        base = dict(kind="ring", topic="archaeology", unesco=["Archaeological sites"])
+        base = dict(kind="ring", topic="archaeology", subjects=["Archaeological areas"])
         self.write("ring", **base)
         self.assertFails("needs `location: withheld`")
         self.write("ring", **base, location_reason="A protected site that is open to visitors")

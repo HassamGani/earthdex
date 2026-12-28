@@ -9,9 +9,9 @@ claim: >-
 claim_type: new discovery
 kind: possible-earthwork
 topic: archaeology
-unesco:
-  - Archaeological sites
-  - Tropical forests
+subjects:
+  - Archaeological areas
+  - Tropical rainforest
 categories:
   - lidar
   - satellite-imagery

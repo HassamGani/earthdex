@@ -11,10 +11,9 @@ claim: >-
 claim_type: change detection
 kind: land-subsidence
 topic: geology
-unesco:
-  - Land subsidence
-  - Groundwater
-  - Yemen
+subjects:
+  - Land subsidence (Natural hazards)
+  - Land subsidence (Ground water processes/measurements)
 categories:
   - radar
   - lidar

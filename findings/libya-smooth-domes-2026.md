@@ -9,10 +9,8 @@ claim: >-
 claim_type: unexplained landform
 kind: smooth-dome-group
 topic: geology
-unesco:
-  - Geomorphology
-  - Deserts
-  - Libya
+subjects:
+  - Geomorphic landforms/processes (Land surface)
 categories:
   - elevation-models
   - radar

@@ -10,10 +10,10 @@ claim: >-
 claim_type: change detection
 kind: new-sand-island
 topic: geology
-unesco:
-  - Geomorphology
-  - Coastal zones
-  - Yemen
+subjects:
+  - Spits and bars (Land surface)
+  - Coastal processes (Land surface)
+  - Tropical cyclones (Natural hazards)
 categories:
   - multispectral
 status: multi-source

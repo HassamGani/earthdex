@@ -10,12 +10,10 @@ claim: >-
 claim_type: new discovery
 kind: recurring-small-sea-waves
 topic: hydrology
-unesco:
+subjects:
   - Ocean waves
-  - Tides
   - Atmospheric pressure
-  - Coastal waters
-  - Australia
+  - Tides
 categories:
   - sensor-records
 status: multi-source

@@ -10,9 +10,9 @@ claim: >-
 claim_type: change detection
 kind: surface-heat
 topic: environment
-unesco:
-  - Coal mining
-  - Heat
+subjects:
+  - Thermal anomalies
+  - Coal production/use
 categories:
   - satellite-imagery
   - thermal

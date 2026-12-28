@@ -9,10 +9,8 @@ claim: >-
 claim_type: new discovery
 kind: circular-structure
 topic: geology
-unesco:
-  - Geomorphology
-  - Deserts
-  - Mali
+subjects:
+  - Geomorphic landforms/processes (Land surface)
 categories:
   - elevation-models
   - satellite-imagery

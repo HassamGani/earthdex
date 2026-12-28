@@ -15,9 +15,9 @@ claim: >-
 claim_type: new discovery
 kind: ocean-acoustic-signal
 topic: biology
-unesco:
-  - Acoustics
-  - Indian Ocean
+subjects:
+  - Ocean acoustics
+  - Ambient noise
 categories:
   - sensor-records
 status: multi-source

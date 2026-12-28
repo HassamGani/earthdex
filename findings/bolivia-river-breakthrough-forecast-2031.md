@@ -10,10 +10,9 @@ claim: >-
 claim_type: forecast
 kind: river-cutoff
 topic: hydrology
-unesco:
-  - Rivers
-  - Geomorphology
-  - Forecasting
+subjects:
+  - Meander (Land surface)
+  - Rivers/streams (Surface water features)
 categories:
   - satellite-imagery
   - radar

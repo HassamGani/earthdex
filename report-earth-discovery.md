@@ -163,7 +163,7 @@ If a find shows an immediate danger to people, contact the responsible authority
 ## Writing the entry
 
 - `topic` is what the claim is about, from `scripts/topics.json`. Change caused by people is `environment`. A site, building, burial, rock art or wreck is `archaeology`.
-- `unesco` lists 1 to 5 terms from the UNESCO Thesaurus, spelled as in `scripts/unesco_terms.json`. Choose the most specific ones that fit. Broader terms are added for you.
+- `subjects` lists 1 to 5 of NASA's GCMD Science Keywords, spelled as in `scripts/subject_terms.json`. Choose the most specific ones that fit. Broader terms are added for you. If a landform is listed under both Land surface and Solid Earth, use Land surface.
 - `categories` is how you found it: 1 to 3 methods from `scripts/categories.json`, main one first.
 - `short_description` is a plain-English line of up to 120 characters.
 - `claim` is 1 or 2 sentences for a specialist: what was found, the key number, and whether it is a candidate.

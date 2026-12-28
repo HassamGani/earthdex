@@ -10,9 +10,9 @@ claim: >-
 claim_type: change detection
 kind: river-cutoff
 topic: hydrology
-unesco:
-  - Rivers
-  - Geomorphology
+subjects:
+  - Meander (Land surface)
+  - Rivers/streams (Surface water features)
 categories:
   - satellite-imagery
   - radar

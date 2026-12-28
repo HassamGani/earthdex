@@ -10,9 +10,9 @@ claim: >-
 claim_type: change detection
 kind: landslide
 topic: geology
-unesco:
-  - Landslides
-  - Cyclones
+subjects:
+  - Landslides (Natural hazards)
+  - Tropical cyclones (Natural hazards)
 categories:
   - satellite-imagery
   - lidar

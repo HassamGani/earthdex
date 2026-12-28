@@ -21,12 +21,12 @@ The checker looks for coordinates, grid references, map links, scene IDs and ima
 
 Withheld findings cannot carry pictures, data tables or precise charts, because these can be matched to open data even when cropped or blurred. [scripts/protect.py](scripts/protect.py) makes the safe versions: an illustration drawn by the site, a coarse chart, and a fingerprint of the files you keep private.
 
-## Topics, UNESCO terms and methods
+## Topics, subjects and methods
 
 | Field | Says | Values |
 |---|---|---|
 | `topic:` | What the claim is about | One of the six in [scripts/topics.json](scripts/topics.json) |
-| `unesco:` | Official subject terms | 1 to 5 names from the [UNESCO Thesaurus](https://vocabularies.unesco.org/thesaurus), listed in [scripts/unesco_terms.json](scripts/unesco_terms.json) |
+| `subjects:` | Standard subject terms | 1 to 5 names from NASA's [GCMD Science Keywords](https://www.earthdata.nasa.gov/data/tools/gcmd-keyword-viewer), listed in [scripts/subject_terms.json](scripts/subject_terms.json) |
 | `categories:` | How it was found | 1 to 3 methods from [scripts/categories.json](scripts/categories.json), main one first |
 | `kind:` | Exactly what it is | Your own words |
 
@@ -47,7 +47,7 @@ Choose the topic by what the claim is about, not the evidence used:
 - A site, building, burial, rock art or wreck is `archaeology`.
 - What a text says, how a script or language works, an object already in a collection, and corrected historical records belong on [Pastdex](https://pastdex.org).
 
-The thesaurus has no term for some things, such as impact craters and shipwrecks. Use the closest one and put the exact type in `kind:`.
+NASA's keywords are the usual subject list for Earth science data. Use the most specific ones that fit. Many names appear in more than one place, so those show where they belong, as in `Landslides (Natural hazards)`. If a landform is listed under both Land surface and Solid Earth, use Land surface. A few things have no keyword, such as shipwrecks. Use the closest one and put the exact type in `kind:`.
 
 ## Adding a finding
 
@@ -77,6 +77,6 @@ For public locations, the second command sends the coordinates to Wikidata, Wiki
 
 - **Findings, follow-ups, data tables and figures:** [CC BY 4.0](LICENSE-CONTENT)
 - **Scripts, analysis code and tooling:** [MIT License](LICENSE-CODE)
-- **`scripts/unesco_terms.json`:** from the [UNESCO Thesaurus](https://vocabularies.unesco.org/thesaurus) by UNESCO, [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/). We kept the English labels and broader terms and converted them to JSON.
+- **`scripts/subject_terms.json`:** from NASA's [GCMD Science Keywords](https://www.earthdata.nasa.gov/data/tools/gcmd-keyword-viewer), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). We changed the capitals to sentence case and added the broader term to names that are used more than once. [scripts/build_subject_terms.py](scripts/build_subject_terms.py) rebuilds it.
 
 By submitting a pull request, you agree to license your content under CC BY 4.0 and your code under the MIT License, and you keep the copyright to your work.

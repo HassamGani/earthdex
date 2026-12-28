@@ -11,10 +11,9 @@ claim: >-
 claim_type: new discovery
 kind: oil-slick-source
 topic: environment
-unesco:
-  - Oil pollution
-  - Marine pollution
-  - Atlantic Ocean
+subjects:
+  - Oil spills
+  - Sea surface contaminants
 categories:
   - radar
   - documents
