@@ -28,7 +28,7 @@ Withheld findings cannot carry pictures, data tables or precise charts, because 
 | `topic:` | What the claim is about | One of the six in [scripts/topics.json](scripts/topics.json) |
 | `subjects:` | Standard subject terms | 1 to 5 names from NASA's [GCMD Science Keywords](https://www.earthdata.nasa.gov/data/tools/gcmd-keyword-viewer), listed in [scripts/subject_terms.json](scripts/subject_terms.json) |
 | `categories:` | How it was found | 1 to 3 methods from [scripts/categories.json](scripts/categories.json), main one first |
-| `kind:` | Exactly what it is | Your own words |
+| `kind:` | What sort of find it is | The table in `report-earth-discovery.md`, or your own words |
 
 The topics are:
 

@@ -223,6 +223,72 @@ class CheckerTests(unittest.TestCase):
         self.write("ring", **base, location_reason="A protected site that is open to visitors")
         self.assertPasses()
 
+    HIDDEN = dict(location="withheld", region="Demo region", coords=None)
+
+    def test_highlights_on_a_picture(self):
+        self.attach("figure.webp", b"RIFF", slug="crater", folder="assets")
+        base = dict(viewer="figure", images=dict(figure="findings/assets/crater/figure.webp"))
+        entry = lambda *boxes, label="Same name": dict(**base, viewer_data=dict(highlights=[dict(label=label, boxes=list(boxes))]))
+        self.write("crater", **entry([0, 0, 50, 12.5], [60, 40, 40, 60]))
+        self.assertPasses()
+        self.write("crater", **base, viewer_data=dict(highlights=[dict(label="a", boxes=[[1, 1, 5, 5]], note="Why", doubtful=True)]))
+        self.assertPasses()
+        for fields, text in [
+            (dict(viewer="figure", viewer_data=dict(highlights=[dict(label="a", boxes=[[1, 1, 5, 5]])])), "needs `viewer: figure` and a picture"),
+            (dict(**base, viewer_data=dict(highlights=[])), "must be a list of 1 to"), (dict(**base, viewer_data=dict(highlights="a")), "must be a list of 1 to"),
+            (dict(**base, viewer_data=dict(highlights=["a"])), "needs a `label`"), (entry([1, 1, 5, 5], label=" "), "needs a `label`"),
+            (entry(), "needs `boxes`"), (entry([1, 1, 5]), "four numbers"), (entry([1, 1, "5", 5]), "four numbers"),
+            (entry([1, 1, float("nan"), 5]), "four numbers"), (entry([1, 1, True, 5]), "four numbers"),
+            (entry([60, 1, 50, 5]), "outside the picture"), (entry([-1, 1, 5, 5]), "outside the picture"), (entry([1, 1, 0, 5]), "outside the picture"),
+            (entry([0.1, 0.2, 0.3, 0.05]), "not fractions"),
+            *((dict(**base, viewer_data=dict(highlights=[{"label": "a", "boxes": [[1, 1, 5, 5]], **more}])), text) for more, text in [
+                (dict(note=3), "`note` is text"), (dict(note="x" * 301), "`note` is text"), (dict(doubtful="yes"), "`doubtful` is"), (dict(colour="red"), "unknown field(s) colour")]),
+        ]:
+            self.write("crater", **fields)
+            self.assertFails(text)
+
+    def test_a_larger_copy_for_zooming(self):
+        self.attach("figure.webp", b"RIFF", slug="crater", folder="assets")
+        large = self.attach("figure-large.webp", b"x" * 400 * 1024, slug="crater", folder="assets")
+        self.attach("big.webp", b"x", slug="crater", folder="assets")
+        folder = "findings/assets/crater/"
+        marks = dict(highlights=[dict(label="Same name", boxes=[[1, 1, 5, 5]])])
+        entry = lambda name, vdata=marks: dict(viewer="figure", images=dict(figure=f"{folder}figure.webp", figure_large=folder + name), viewer_data=vdata)
+        page = self.write("crater", **entry("figure-large.webp"))
+        self.assertPasses()
+        self.assertEqual(checker.check_hygiene([large]), [])
+        for fields, text in [(entry("figure-large.webp", {}), "only used with"), (entry("big.webp"), "must end in"), (entry("no-large.webp"), "not found")]:
+            self.write("crater", **fields)
+            self.assertFails(text, page)
+        large.write_bytes(b"x" * 501 * 1024)
+        self.write("crater", **entry("figure-large.webp"))
+        self.assertFails("exceeds 500 KB", page)
+        self.assertIn("500 KB limit", checker.check_hygiene([large])[0])
+
+    def test_several_pictures_with_linked_text(self):
+        folder = "findings/assets/crater/"
+        for name in ("front.webp", "back.webp", "front-large.webp"):
+            self.attach(name, b"RIFF", slug="crater", folder="assets")
+        front, back = dict(label="Front", detail="Landsat 8", src=folder + "front.webp", large=folder + "front-large.webp"), dict(label="Back", src=folder + "back.webp")
+        mark = dict(label="Line 1", boxes={"Front": [[1, 1, 5, 5]], "Back": [[2, 2, 5, 5]]}, text="שלום", translation="Peace")
+
+        def entry(figures=(front, back), credit="Read and translated by A. Scholar", images=None, **more):
+            return dict(viewer="figure", images=images or dict(figures=list(figures)), viewer_data=dict(highlights=[{**mark, **more}], text_credit=credit))
+        page = self.write("crater", **entry())
+        self.assertPasses()
+        one = dict(figure=folder + "front.webp")
+        for fields, text in [
+            (entry(figures=[front]), "list of 2 to"), (entry(figures=[front, dict(back, label="Front")]), "different `label`"),
+            (entry(figures=[front, dict(src=folder + "back.webp")]), "needs a `label`"), (entry(figures=[front, dict(label="Back")]), "needs `label` and `src`"), (entry(figures=[front, dict(back, detail="x" * 61)]), "`detail` is text"),
+            (entry(figures=[front, dict(back, src=folder + "gone.webp")]), "not found"), (entry(figures=[front, dict(back, large=folder + "back.webp")]), "must end in"),
+            (entry(images=dict(figures=[front, back], **one)), "not both"), (entry(boxes=[[1, 1, 5, 5]]), "says which one"),
+            (entry(boxes={"Side": [[1, 1, 5, 5]]}), "no picture is labelled Side"), (entry(boxes={"Front": [[90, 1, 50, 5]]}), "outside the picture"),
+            (entry(images=one), "needs `boxes`"), (entry(credit=None), "`viewer_data.text_credit` must say"), (entry(text=5), "`text` is text"),
+            ({**entry(), **self.HIDDEN}, "picture"),
+        ]:
+            self.write("crater", **fields)
+            self.assertFails(text, page)
+
     def test_finds_without_a_place_go_to_pastdex(self):
         self.write("word", kind="word-origin", location="none", coords=None)
         self.assertFails("belong on Pastdex")

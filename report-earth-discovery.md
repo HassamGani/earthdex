@@ -163,6 +163,7 @@ If a find shows an immediate danger to people, contact the responsible authority
 ## Writing the entry
 
 - `topic` is what the claim is about, from `scripts/topics.json`. Change caused by people is `environment`. A site, building, burial, rock art or wreck is `archaeology`.
+- `kind` says what sort of find it is. Pick one from [the table below](#which-one-fits-your-find), or write your own if none fits.
 - `subjects` lists 1 to 5 of NASA's GCMD Science Keywords, spelled as in `scripts/subject_terms.json`. Choose the most specific ones that fit. Broader terms are added for you. If a landform is listed under both Land surface and Solid Earth, use Land surface.
 - `categories` is how you found it: 1 to 3 methods from `scripts/categories.json`, main one first.
 - `short_description` is a plain-English line of up to 120 characters.
@@ -178,9 +179,89 @@ If a find shows an immediate danger to people, contact the responsible authority
 | `before-after` | `images.before` and `images.after` | Not if withheld |
 | `satellite-cutout` | `images.cutout`, or `coords` if public | Not if withheld |
 | `earth-map` | `viewer_data.earth_map` with `footprints` or `points` | No |
-| `figure` | `images.figure` | Not if withheld |
+| `figure` | `images.figure` or `images.figures`. Add `highlights` to make it interactive | Not if withheld |
 
-Images are at most 150 KB each and other files at most 500 KB. A 512×512 WebP at quality 82 usually fits. This command also drops EXIF:
+#### Keep pictures clean
+
+The site draws every label, so entries look alike and stay readable on a phone.
+
+- **Put no writing on a picture:** no titles, arrows, circles, dates, scale bars or watermarks. Give the width in `width_m`, and the date and sensor in the labels.
+- **Use one picture for each thing.** Two `figures` sit side by side, and three to eight get tabs. Do not paste separate pictures into one image.
+- **Two dates of one place go in `before-after`,** cropped to the same edges. The labels give the date and the sensor, such as "2025-07-02, Sentinel-2".
+- **North is up** unless the caption says otherwise.
+- **`figure_caption` is for the credit,** and for anything a reader could get wrong, such as "False colour: plants are red".
+- **Do not submit a picture of a chart.** Give the numbers to `data-plot` and the site draws it.
+- **Start from the sharpest picture you can use.** This writes both sizes of it: `python3 scripts/picture.py make scene.png --out findings/assets/<id>/lake.webp`
+
+```yaml
+viewer: figure
+images:
+  figures:
+    - label: "Natural colour"
+      detail: "Sentinel-2, 2025-07-02"   # sensor and date
+      src: "findings/assets/<id>/colour.webp"
+      large: "findings/assets/<id>/colour-large.webp"   # optional, up to 500 KB, only loaded when a reader zooms in
+    - label: "Radar"
+      detail: "Sentinel-1, 2025-07-03"
+      src: "findings/assets/<id>/radar.webp"
+  figure_caption: "Contains modified Copernicus Sentinel data (2025)."
+```
+
+For a single picture, use `figure` and `figure_large` in place of `figures`.
+
+#### Point at things on a picture
+
+Add `highlights` to a `figure` to show readers exactly what you mean. Hovering a label lights up its boxes, and clicking it zooms in, with one close-up for each box. There is no code to write.
+
+```yaml
+viewer_data:
+  highlights:
+    - label: "The slick starts here"
+      boxes:
+        Natural colour: [[41, 52, 9, 7]]
+        Radar: [[40, 51, 10, 8]]
+      note: "The same spot on 14 of 16 dates."   # optional
+    - label: "Could be a cloud shadow"
+      boxes:
+        Natural colour: [[70, 20, 12, 9]]
+      doubtful: true   # optional, draws a dashed box and marks it as uncertain
+```
+
+1. **Add the boxes.** Each box is `[left, top, width, height]` in percent of its picture, listed under that picture's `label`. With a single `figure`, leave the names out: `boxes: [[41, 52, 9, 7]]`. Give one highlight several boxes if they belong together, up to 12.
+2. **Look at them.** Run `python3 scripts/picture.py boxes findings/<id>.md`, open the pictures it makes, and fix any box that misses. If you are an AI agent, do this every time, because first guesses are often off.
+
+Mark only what you can point to. Include the spots that count against you, with `doubtful: true`. Many people will read this on a phone, so keep each label and note short.
+
+#### Which one fits your find
+
+Find the row for your main claim. Use its `kind` if it fits, so that similar finds can be found together.
+
+| `kind` | What it is | Show | Always say |
+|---|---|---|---|
+| `landslide` | Ground that slid, fell or flowed | `before-after` | The date range it moved in, and the area |
+| `ground-movement` | Land sinking, rising or creeping | `data-plot`: movement over time, with stable ground beside it | The speed, and what else could move the signal |
+| `volcanic-change` | A new vent, flow, dome or hot spot | `before-after`, or `data-plot` for heat over time | What the local observatory already knows |
+| `landform` | A crater, ring, dome, fault or new island | `figure` with `highlights`, and `data-plot` for its height profile | The ordinary causes, and which you ruled out |
+| `river-change` | A river that moved, broke through or dried up | `before-after` | The flood stage on each date |
+| `flood` | Water where it is not usually found | `before-after`, or `data-plot` for the water level | How the water was told apart from shadow and wet soil |
+| `ice-change` | Ice that broke up, melted, surged or drained | `before-after` | The season of each picture |
+| `coast-change` | A shore, reef or sandbar that moved | `before-after`, with the old shoreline in `highlights` | The tide on each date |
+| `gas-plume` | A plume of methane or another gas | `figure` with `highlights` on the source and the plume | The amount, its uncertainty, and the wind |
+| `weather-event` | A storm, dust or heat event, or a climate pattern | `data-plot` or `earth-map` | How unusual it is, and compared with which years |
+| `species-record` | A species somewhere new, or somewhere it was lost | `earth-map` of rounded places, or `data-plot` | Who identified it, and from what |
+| `ecosystem-change` | A forest, reef or wetland that grew, died or moved | `before-after`, or `data-plot` over several years | The normal change from year to year |
+| `animal-signal` | A sound, track or gathering made by animals | `figure` of the signal with `highlights` | Which other sources could sound or look alike |
+| `pollution-source` | Where a slick, leak, smoke or waste comes from | `figure` with `highlights`, or `earth-map` | How many times it was seen, and the other possible sources |
+| `land-use-change` | Mining, clearing, building or burning | `before-after` | The area, and whether it may be permitted |
+| `surface-heat` | Ground or water that is warmer than it should be | `before-after` or `data-plot` | The time of day, and similar ground nearby |
+| `earthwork`, `buried-site`, `wreck`, `fossil` | Traces of past people or life. Always withheld | `sketch`, or `data-plot` with rounded numbers | The report to the authority |
+| `unexplained-signal` | Something that repeats and has no known cause | `data-plot` | Every cause you tested, and how each failed |
+| `forecast` | Something you expect to happen | `figure` or `data-plot`, with the range | The date by which it will be right or wrong |
+| `null-result` | A search that found nothing | `earth-map` of the area searched | The smallest thing you could have seen |
+
+If nothing fits, write your own `kind`, use the closest display and explain the rest in the text.
+
+Images are at most 150 KB each (500 KB for `figure_large` and `large`) and other files at most 500 KB. A 512×512 WebP at quality 82 usually fits. This command also drops EXIF:
 
 ```bash
 python3 -c 'from PIL import Image; Image.open("raw.png").convert("RGB").resize((512,512)).save("cutout.webp", quality=82, exif=b"")'
