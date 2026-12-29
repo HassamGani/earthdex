@@ -181,6 +181,26 @@ If a find shows an immediate danger to people, contact the responsible authority
 | `earth-map` | `viewer_data.earth_map` with `footprints` or `points` | No |
 | `figure` | `images.figure` or `images.figures`. Add `highlights` to make it interactive | Not if withheld |
 
+#### The short version
+
+Pick your row, do that one thing, and leave the design to the site.
+
+| You have | Do this |
+|---|---|
+| Two images of a place over time | `viewer: before-after` |
+| One image | Run `scripts/picture.py make`, then point at the evidence with `highlights` |
+| Numbers | Run `scripts/chart.py` (below). **Never submit a picture of a chart.** |
+| Only a place | `viewer: earth-map` |
+| A place that must stay hidden | `sketch`, and never a real image |
+
+```bash
+python3 scripts/chart.py findings/<id>.md data.csv --x "date=Year" --y "depth=Movement (cm)"
+```
+
+It needs only Python and writes the chart into your entry. Add `--err <column>` for error bars, `--line <column>` for a model or fit, `--by <column>` for one color per group, `--log xy` for log scales, and `--flip y` for a reversed scale. Run it again to replace the chart.
+
+The site handles colors, fonts, labels, dark mode, phones and share images. After you open the pull request, look at `https://earthdex.org/pr/<number>` and fix anything that is hard to read.
+
 #### Keep pictures clean
 
 The site draws every label, so entries look alike and stay readable on a phone.
@@ -190,7 +210,7 @@ The site draws every label, so entries look alike and stay readable on a phone.
 - **Two dates of one place go in `before-after`,** cropped to the same edges. The labels give the date and the sensor, such as "2025-07-02, Sentinel-2".
 - **North is up** unless the caption says otherwise.
 - **`figure_caption` is for the credit,** and for anything a reader could get wrong, such as "False colour: plants are red".
-- **Do not submit a picture of a chart.** Give the numbers to `data-plot` and the site draws it.
+- **Do not submit a picture of a chart.** Run `scripts/chart.py` on the numbers and the site draws it.
 - **Start from the sharpest picture you can use.** This writes both sizes of it: `python3 scripts/picture.py make scene.png --out findings/assets/<id>/lake.webp`
 
 ```yaml
