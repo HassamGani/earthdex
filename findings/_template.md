@@ -33,7 +33,8 @@ discoverer: "Your Name (@github-handle)"
 discovered_date: "YYYY-MM-DD"
 
 # Main panel (the cutout goes beside it):
-#   data-plot        -> graph of measured data: elevation profile, spectrum, time series (viewer_data.plot.series)
+#   (To make the graphic, copy a recipe from "Make the graphic" in report-earth-discovery.md)
+#   data-plot        -> graph of measured data: elevation profile, spectrum, time series (run scripts/chart.py, which fills in viewer_data.plot for you)
 #   before-after     -> two images of the same place at different dates (images.before and images.after)
 #   satellite-cutout -> image only (images.cutout, or coords if the location is public)
 #   earth-map        -> footprints and points on a world map (viewer_data.earth_map, public locations only)
